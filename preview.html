@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Đề thi Hàm số - 15 câu</title>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+body{font-family:Arial;margin:20px;background:#f5f5f5}
+.question{background:white;padding:15px;margin:15px;border-radius:10px}
+.option{padding:8px;margin:5px;border:1px solid #ccc;border-radius:6px;cursor:pointer}
+.correct{background:#c8f7c5}
+.wrong{background:#ffc9c9}
+.explain{display:none;margin-top:10px;padding:10px;background:#eef}
+</style>
+</head>
+<body>
+<h1>Đề thi trắc nghiệm: Hàm số (15 câu)</h1>
+<div id="quiz"></div>
+
+<script>
+const questions=[
+{q:"Miền xác định của \(f(x)=\sqrt{x-2}\)",a:["\(x\ge2\)","\(x>2\)","\(x\neq2\)","\(x\in R\)"],c:0,e:"Biểu thức trong căn phải không âm: x−2≥0."},
+{q:"Miền xác định của \(f(x)=\frac{1}{x-3}\)",a:["x≠3","x>3","x<3","R"],c:0,e:"Mẫu số không được bằng 0."},
+{q:"Miền giá trị của \(f(x)=x^2\)",a:["R","[0,+∞)","(-∞,0]","(-1,1)"],c:1,e:"Bình phương luôn ≥0."},
+{q:"Hàm nào là hàm chẵn?",a:["x³","x²","x+1","2x−3"],c:1,e:"f(-x)=f(x)."},
+{q:"Hàm nào là hàm lẻ?",a:["x²","|x|","x³","x²+1"],c:2,e:"f(-x)=-f(x)."},
+{q:"Miền xác định của \(\sqrt{5-x}\)",a:["x≤5","x≥5","x≠5","R"],c:0,e:"5−x≥0."},
+{q:"Đồ thị \(y=x^2+1\) có miền giá trị:",a:["[1,+∞)","R","(-∞,1]","(1,+∞)"],c:0,e:"x²≥0 nên x²+1≥1."},
+{q:"Đồ thị nào KHÔNG thể là hàm số?",a:["Parabol","Đường thẳng","Đường tròn","Hyperbol"],c:2,e:"Đường thẳng đứng cắt đường tròn tại hai điểm."},
+{q:"Kiểm tra bằng quy tắc:",a:["Đường ngang","Đường chéo","Đường thẳng đứng","Đường cong"],c:2,e:"Vertical line test."},
+{q:"Miền xác định của \(\frac{1}{x^2-4}\)",a:["x≠±2","x>2","x<2","R"],c:0,e:"x²−4=(x−2)(x+2)."},
+{q:"Hàm \(f(x)=|x|\) là:",a:["Chẵn","Lẻ","Cả hai","Không"],c:0,e:"|-x|=|x|."},
+{q:"Hàm \(f(x)=x^3+x\) là:",a:["Chẵn","Lẻ","Không","Cả hai"],c:1,e:"f(-x)=-(x³+x)."},
+{q:"Miền giá trị của \(f(x)=-x^2\)",a:["[0,+∞)","(-∞,0]","R","(0,+∞)"],c:1,e:"−x² luôn ≤0."},
+{q:"Hàm \(y=\frac1x\) có miền xác định:",a:["x≠0","x>0","x<0","R"],c:0,e:"Mẫu ≠0."},
+{q:"Một đường thẳng đứng cắt đồ thị tại 2 điểm nghĩa là:",a:["Là hàm số","Không phải hàm số","Lẻ","Chẵn"],c:1,e:"Một x có hai y."}
+];
+
+let html="";
+questions.forEach((x,i)=>{
+html+=`<div class='question'>
+<b>Câu ${i+1}: ${x.q}</b>`;
+x.a.forEach((op,j)=>{
+html+=`<div class='option' onclick='check(this,${i},${j})'>${String.fromCharCode(65+j)}. ${op}</div>`
+});
+html+=`<div class='explain' id='exp${i}'></div></div>`
+});
+document.getElementById("quiz").innerHTML=html;
+
+function check(el,q,o){
+let opts=el.parentNode.querySelectorAll(".option");
+opts.forEach(x=>x.onclick=null);
+if(o===questions[q].c) el.classList.add("correct");
+else{
+el.classList.add("wrong");
+opts[questions[q].c].classList.add("correct");
+}
+let d=document.getElementById("exp"+q);
+d.style.display="block";
+d.innerHTML="<b>Giải thích:</b> "+questions[q].e;
+MathJax.typesetPromise();
+}
+MathJax.typesetPromise();
+</script>
+</body>
+</html>
